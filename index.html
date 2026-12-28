@@ -1961,7 +1961,8 @@
         function renderExamGrid() {
             const list = document.getElementById('exam-list');
             list.innerHTML = '';
-            const gradeExams = Object.keys(exams).filter(code => exams[code].grade === currentGrade).sort();
+            const gradeExams = Object.keys(exams).filter(code => exams[code].grade === currentGrade).sort()
+                .sort((a, b) => Boolean(getExamPass(a)) - Boolean(getExamPass(b))); // không khóa lên trước
                         gradeExams.forEach(code => {
                 const examObj = exams[code];
                 const isBase = examObj.originLabel && examObj.originLabel.startsWith('Đề gốc');
