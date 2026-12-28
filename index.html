@@ -1775,8 +1775,8 @@
             7: 'XH72026',
             8: 'XH82026'
         };
-        // Toán 6: chỉ khóa mã đề 603 - 610; Khối 7, 8 khóa theo khối
-        const getExamPass = code => /^6(0[3-9]|10)$/.test(code) ? 'XH62026' : EXAM_PASSWORDS[exams[code].grade];
+        // Toán 6: khóa mã đề 601 - 610, 6011, 6012; Khối 7, 8 khóa theo khối
+        const getExamPass = code => /^6(0[1-9]|10|01[12])$/.test(code) ? 'XH62026' : EXAM_PASSWORDS[exams[code].grade];
         let studentInfo = { name: '', studentClass: '6A', campus: 'Phân hiệu Tân Dương', sbd: '' };
         let currentGrade = 6;
         let currentCode = '';
