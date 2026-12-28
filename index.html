@@ -1775,6 +1775,8 @@
             7: 'XH72026',
             8: 'XH82026'
         };
+        // Toán 6: chỉ khóa mã đề 603 - 610; Khối 7, 8 khóa theo khối
+        const getExamPass = code => /^6(0[3-9]|10)$/.test(code) ? 'XH62026' : EXAM_PASSWORDS[exams[code].grade];
         let studentInfo = { name: '', studentClass: '6A', campus: 'Phân hiệu Tân Dương', sbd: '' };
         let currentGrade = 6;
         let currentCode = '';
@@ -1960,14 +1962,13 @@
             const list = document.getElementById('exam-list');
             list.innerHTML = '';
             const gradeExams = Object.keys(exams).filter(code => exams[code].grade === currentGrade).sort();
-            const isLockedGrade = Boolean(EXAM_PASSWORDS[currentGrade]);
-            gradeExams.forEach(code => {
+                        gradeExams.forEach(code => {
                 const examObj = exams[code];
                 const isBase = examObj.originLabel && examObj.originLabel.startsWith('Đề gốc');
                 const badgeClass = isBase
                     ? 'bg-amber-100 text-amber-800 border border-amber-200'
                     : 'bg-sky-50 text-sky-700 border border-sky-200';
-                const lockBadge = isLockedGrade
+                const lockBadge = getExamPass(code)
                     ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full mt-1.5">🔒 Yêu cầu mật khẩu</span>`
                     : '';
                 const btn = document.createElement('button');
@@ -1992,9 +1993,9 @@
         function requestExamAccess(code) {
             const examObj = exams[code];
             if (!examObj) return;
-            const requiredPass = EXAM_PASSWORDS[examObj.grade];
+            const requiredPass = getExamPass(code);
 
-            // Khối 6 vào làm bài trực tiếp
+            // Đề không đặt mật khẩu thì vào làm bài trực tiếp
             if (!requiredPass) {
                 startExam(code);
                 return;
